@@ -7,4 +7,4 @@ sudo rm -rf /Users/Shared/Glowless
 pkill -x Glowless
 rm -f ~/Library/LaunchAgents/com.glowless.app.plist
 rm -rf /Applications/Glowless.app
-echo "Glowless removido."
+echo "Glowless removed."

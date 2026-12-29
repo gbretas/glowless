@@ -9,10 +9,10 @@ struct Mode: Identifiable {
 }
 
 let modes = [
-    Mode(id: "off", title: "Apagada", symbol: "bolt.slash"),
-    Mode(id: "system", title: "Padrão do sistema", symbol: "bolt"),
-    Mode(id: "green", title: "Sempre verde", symbol: "bolt.fill"),
-    Mode(id: "orange", title: "Sempre laranja", symbol: "bolt.fill"),
+    Mode(id: "off", title: "Off", symbol: "bolt.slash"),
+    Mode(id: "system", title: "System default", symbol: "bolt"),
+    Mode(id: "green", title: "Always green", symbol: "bolt.fill"),
+    Mode(id: "orange", title: "Always orange", symbol: "bolt.fill"),
 ]
 
 final class Model: ObservableObject {
@@ -27,7 +27,7 @@ final class Model: ObservableObject {
             mode = id
         } catch {
             let alert = NSAlert()
-            alert.messageText = "Não consegui salvar. Rode o install.sh primeiro."
+            alert.messageText = "Couldn't save. Run install.sh first."
             alert.runModal()
         }
     }
@@ -42,7 +42,7 @@ struct SettingsView: View {
                 Image(systemName: model.current.symbol).font(.system(size: 30))
                 VStack(alignment: .leading) {
                     Text("Glowless").font(.title2.bold())
-                    Text("A luz do MagSafe do seu jeito").foregroundStyle(.secondary)
+                    Text("The MagSafe light, your way").foregroundStyle(.secondary)
                 }
             }
             Picker("", selection: Binding(get: { model.mode }, set: { model.set($0) })) {
@@ -50,7 +50,7 @@ struct SettingsView: View {
             }
             .pickerStyle(.radioGroup)
             .labelsHidden()
-            Text("Também fica na barra de menu. Se o ícone sumir, abra pelo Spotlight.")
+            Text("Also in the menu bar. If the icon is hidden, open Glowless from Spotlight.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -103,8 +103,8 @@ final class App: NSObject, NSApplicationDelegate {
             menu.addItem(mi)
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Abrir Glowless…", action: #selector(showWindow), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: "Sair", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Open Glowless…", action: #selector(showWindow), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: "Quit Glowless", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
     }
 

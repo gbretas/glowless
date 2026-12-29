@@ -23,4 +23,4 @@ mkdir -p ~/Library/LaunchAgents
 cp app/com.glowless.app.plist ~/Library/LaunchAgents/
 open /Applications/Glowless.app
 
-echo "Pronto. Glowless está na barra de menu e no Spotlight (⌘ + espaço → Glowless)."
+echo "Done. Glowless is in the menu bar and in Spotlight (⌘ + Space → Glowless)."

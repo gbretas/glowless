@@ -49,10 +49,10 @@ Needs an Apple Silicon MacBook with MagSafe, macOS 13+ and the Xcode Command Lin
 
 Click the ⚡ in the menu bar, or hit **⌘ + Space → Glowless** if your menu bar is crowded.
 
-- **Apagada**: LED off
-- **Padrão do sistema**: stock macOS behavior
-- **Sempre verde**: always green
-- **Sempre laranja**: always orange
+- **Off**: no light
+- **System default**: stock macOS behavior
+- **Always green**: stays green
+- **Always orange**: stays orange
 
 Pick once. It starts with your Mac and stays that way.
 
